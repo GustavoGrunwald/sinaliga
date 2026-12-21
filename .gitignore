@@ -1,0 +1,15 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# Vídeos, pontos e modelos (pesados)
+data/
+models/
+
+# Site
+node_modules/
+dist/
+
+# Segredos
+.env
