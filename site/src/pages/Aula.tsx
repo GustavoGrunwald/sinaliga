@@ -99,6 +99,12 @@ export default function Aula() {
     <main className="mx-auto flex max-w-2xl flex-col items-center gap-4 px-4 py-8">
       <h1 className="text-3xl font-bold">Faça a letra {letra}</h1>
 
+      <img
+        src={`/letras/${letra.toLowerCase()}.jpg`}
+        alt={`Mão fazendo a letra ${letra} em Libras`}
+        className="w-40 rounded-lg"
+      />
+
       {!detector && <p>Carregando o detector de mãos...</p>}
 
       <div className="relative w-full">

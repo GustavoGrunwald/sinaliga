@@ -65,3 +65,7 @@ Na webcam, faça o sinal e abaixe as mãos para ver a resposta. ESC fecha.
 
 Os vídeos são da base [MINDS-Libras](https://zenodo.org/records/2667329),
 sob a licença CC BY 4.0.
+
+As fotos de exemplo das letras são da base
+[Libras - Brazilian Sign Language](https://www.kaggle.com/datasets/gabrielbraga2536/libras-brazilian-sign-language),
+no Kaggle, sob as licenças ODbL e DbCL.
