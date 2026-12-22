@@ -15,3 +15,15 @@ export async function reconhecer(
   });
   return res.json();
 }
+
+export async function reconhecerMovimento(
+  letra: string,
+  quadros: Pontos[],
+): Promise<Response> {
+  const res = await fetch(`${ENDERECO}/reconhecer_movimento`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ letra, quadros }),
+  });
+  return res.json();
+}
