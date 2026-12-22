@@ -22,7 +22,7 @@ function Cabecalho({ titulo, aoVoltar }: { titulo: string; aoVoltar: () => void 
         className="flex min-h-14 items-center gap-2 bg-neutro px-5 text-xl font-bold"
       >
         <Voltar className="size-5" />
-        Trilha
+        Voltar
       </button>
       <p className="text-xl font-bold text-apagado">{titulo}</p>
     </header>

@@ -1,6 +1,7 @@
 import type { CSSProperties } from "react";
 import { corDaFase } from "../components/cores";
 import { Cadeado, Check } from "../components/Icones";
+import { legenda } from "../components/textos";
 import { MODULOS } from "../data/modulos";
 import type { Fase } from "../data/modulos";
 import { definirEstado } from "../services/progresso";
@@ -16,12 +17,6 @@ const ROTULO: Record<Estado, string> = {
   bloqueada: "bloqueada",
 };
 
-function legenda(fase: Fase) {
-  if (fase.tipo === "nome") return "Com fotos";
-  if (fase.tipo === "prova") return "Sem fotos";
-  return `${fase.letras[0]} a ${fase.letras[fase.letras.length - 1]}`;
-}
-
 function estiloDoDegrau(fase: Fase, estado: Estado) {
   if (estado === "bloqueada") return "cursor-not-allowed bg-neutro text-apagado";
   if (estado === "atual") return `${corDaFase(fase.id)} rounded-3xl`;
@@ -30,7 +25,7 @@ function estiloDoDegrau(fase: Fase, estado: Estado) {
 
 export default function Trilha({ aoAbrir }: Props) {
   return (
-    <main className="mx-auto flex max-w-6xl flex-col gap-12 px-5 py-10 md:px-8 md:py-16">
+    <main className="mx-auto flex max-w-6xl flex-col gap-12 px-5 pt-6 pb-12 md:px-8 md:pt-10 md:pb-16">
       {MODULOS.map((modulo, m) => {
         const aberto = modulo.fases.some(
           (fase) => definirEstado(fase.id) !== "bloqueada",

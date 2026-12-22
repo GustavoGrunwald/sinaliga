@@ -1,4 +1,5 @@
 import { MODULOS } from "../data/modulos";
+import type { Fase, Modulo } from "../data/modulos";
 
 const CHAVE = "sinaliga-progresso";
 
@@ -17,12 +18,8 @@ export function marcarExecutada(id: string) {
 export type Estado = "feita" | "atual" | "bloqueada";
 
 export function definirEstado(id: string): Estado {
-  const executadas = lerExecutadas();
-  if (executadas.includes(id)) return "feita";
-
-  const total = MODULOS.flatMap((modulo) => modulo.fases);
-  const atual = total.find((fase) => !executadas.includes(fase.id));
-  if (atual !== undefined && atual.id === id) return "atual";
+  if (lerExecutadas().includes(id)) return "feita";
+  if (faseAtual()?.id === id) return "atual";
   return "bloqueada";
 }
 
@@ -34,4 +31,18 @@ export function lerNomeUsuario(): string {
 
 export function salvarNomeUsuario(nome: string) {
   localStorage.setItem(CHAVE_USUARIO, nome);
+}
+
+export function faseAtual(): Fase | undefined {
+  const executadas = lerExecutadas();
+  const total = MODULOS.flatMap((modulo) => modulo.fases);
+  return total.find((fase) => !executadas.includes(fase.id));
+}
+
+export function moduloAtual(): Modulo {
+  const atual = faseAtual();
+  const modulo = MODULOS.find((modulo) =>
+    modulo.fases.some((fase) => fase.id === atual?.id),
+  );
+  return modulo ?? MODULOS[0];
 }
