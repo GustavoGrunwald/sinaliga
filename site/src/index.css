@@ -1,1 +1,42 @@
 @import "tailwindcss";
+
+@theme {
+  --font-sans: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+
+  --color-fundo: #fafaf8;
+  --color-tinta: #17171a;
+  --color-neutro: #e7e7e2;
+  --color-apagado: #55555a;
+
+  --color-coral: #ff6b4a;
+  --color-amarelo: #ffc93c;
+  --color-azul: #6aa8ff;
+  --color-lilas: #bba6f7;
+  --color-verde: #6ccb8f;
+  --color-rosa: #f7a6cb;
+
+  --animate-subir: subir 450ms ease-out both;
+  --animate-aparecer: aparecer 300ms ease-out both;
+
+  @keyframes subir {
+    from {
+      opacity: 0;
+      transform: translateY(16px);
+    }
+  }
+
+  @keyframes aparecer {
+    from {
+      opacity: 0;
+      transform: scale(0.6);
+    }
+  }
+}
+
+body {
+  @apply bg-fundo font-medium text-tinta;
+}
+
+button:focus-visible {
+  @apply outline-4 outline-offset-2 outline-tinta;
+}

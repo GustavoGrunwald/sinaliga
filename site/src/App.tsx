@@ -1,17 +1,12 @@
 import { useState } from "react";
-import Aula from "./pages/Aula";
-import Nome from "./pages/Nome";
+import type { Fase } from "./data/modulos";
+import TelaFase from "./pages/Fase";
+import Trilha from "./pages/Trilha";
 
 export default function App() {
-  const [tela, setTela] = useState<"aulas" | "nome">("aulas");
+  const [fase, setFase] = useState<Fase | null>(null);
 
-  return (
-    <>
-      <nav className="flex justify-center gap-4 pt-4">
-        <button onClick={() => setTela("aulas")}>Aulas</button>
-        <button onClick={() => setTela("nome")}>Soletrar meu nome</button>
-      </nav>
-      {tela === "aulas" ? <Aula /> : <Nome />}
-    </>
-  );
+  if (fase === null) return <Trilha aoAbrir={setFase} />;
+
+  return <TelaFase key={fase.id} fase={fase} aoVoltar={() => setFase(null)} />;
 }
