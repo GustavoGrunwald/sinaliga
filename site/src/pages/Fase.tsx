@@ -1,6 +1,7 @@
 import { useState } from "react";
 import type { Fase } from "../data/modulos";
 import {
+  faseAtual,
   lerNomeUsuario,
   marcarExecutada,
   salvarNomeUsuario,
@@ -11,10 +12,17 @@ import Pratica from "../components/Pratica";
 
 type Props = {
   fase: Fase;
+  aoAbrir: (fase: Fase) => void;
   aoVoltar: () => void;
 };
 
-function Cabecalho({ titulo, aoVoltar }: { titulo: string; aoVoltar: () => void }) {
+function Cabecalho({
+  titulo,
+  aoVoltar,
+}: {
+  titulo: string;
+  aoVoltar: () => void;
+}) {
   return (
     <header className="mx-auto flex max-w-6xl items-center gap-4 px-5 py-6 md:px-8">
       <button
@@ -37,7 +45,7 @@ function paraLetras(nome: string) {
     .split("");
 }
 
-export default function Fase({ fase, aoVoltar }: Props) {
+export default function Fase({ fase, aoAbrir, aoVoltar }: Props) {
   const [nome, setNome] = useState(lerNomeUsuario());
   const [iniciou, setIniciou] = useState(
     fase.tipo === "letras" || (fase.tipo === "prova" && nome !== ""),
@@ -46,6 +54,7 @@ export default function Fase({ fase, aoVoltar }: Props) {
   const letras = fase.tipo === "letras" ? fase.letras : paraLetras(nome);
 
   if (terminou) {
+    const proxima = faseAtual();
     return (
       <main className="mx-auto flex min-h-screen max-w-6xl flex-col justify-center gap-10 px-5 py-12 md:px-8">
         <h1 className="text-6xl font-extrabold tracking-tight motion-safe:animate-subir md:text-8xl">
@@ -67,13 +76,28 @@ export default function Fase({ fase, aoVoltar }: Props) {
             </li>
           ))}
         </ol>
-        <button
-          onClick={aoVoltar}
-          autoFocus
-          className="min-h-14 self-start bg-tinta px-10 text-xl font-bold text-white"
-        >
-          Continuar
-        </button>
+        <div className="flex flex-wrap gap-2">
+          {proxima !== undefined && (
+            <button
+              onClick={() => aoAbrir(proxima)}
+              autoFocus
+              className="min-h-14 bg-tinta px-10 text-xl font-bold text-white"
+            >
+              Continuar: {proxima.titulo}
+            </button>
+          )}
+          <button
+            onClick={aoVoltar}
+            autoFocus={proxima === undefined}
+            className={
+              proxima !== undefined
+                ? "min-h-14 bg-neutro px-8 text-xl font-bold"
+                : "min-h-14 bg-tinta px-10 text-xl font-bold text-white"
+            }
+          >
+            Ver a trilha
+          </button>
+        </div>
       </main>
     );
   }
@@ -142,6 +166,7 @@ export default function Fase({ fase, aoVoltar }: Props) {
       <Pratica
         letras={letras}
         mostrarFoto={fase.tipo !== "prova"}
+        modo={fase.tipo === "letras" ? "aula" : "nome"}
         cor={corDaFase(fase.id)}
         aoTerminar={() => {
           marcarExecutada(fase.id);
